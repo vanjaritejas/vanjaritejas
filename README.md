@@ -36,7 +36,7 @@ Helping students debug their own vision projects.
 - **Situation:** Camera-based systems such as driver assistance can fail without warning in fog, glare, or rain.
 - **Task:** Detect when a camera can't see, how badly, and why.
 - **Action:** Trained a MobileNetV3 CNN and a gradient-boosted model on simulated fog, glare, rain, and dirt, so no hand labelling was needed.
-- **Result:** Names the right cause **98.1%** of the time vs 40.9% for a rule-based baseline (synthetic test data), at about **6 ms per frame**.
+- **Result:** Names the right cause **98.1%** of the time vs 40.9% for a rule-based baseline (synthetic test data), at about **6 ms per frame**. **[Try the live app](https://camera-health-monitor.streamlit.app)**
 
 *OpenCV, PyTorch, ONNX, scikit-learn, Streamlit*
 
