@@ -1,3 +1,5 @@
+![Tejas Vanjari, Research Assistant and Computer Vision TA at Northeastern, open to Spring 2027 co-ops. Animated tracking view of river herring being detected, tracked, and counted.](./vision-banner.gif)
+
 # Tejas Vanjari
 
 **AI master's student at Northeastern University · Computer Vision Research Assistant and TA**
