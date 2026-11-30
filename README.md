@@ -5,83 +5,86 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yIDhoNHYxNEgyek00IDJhMiAyIDAgMSAwIDAgNCAyIDIgMCAwIDAgMC00ek05IDhoNHYyYzEtMiAzLTIgNC0yIDQgMCA1IDIgNSA2djhoLTR2LThjMC0yLTEtMy0yLTNzLTMgMS0zIDN2OEg5eiIvPjwvc3ZnPg%3D%3D)](https://www.linkedin.com/in/tejas-vanjari-p/)
 [![Outlook](https://img.shields.io/badge/Outlook-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHJlY3QgeD0iMiIgeT0iNSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIi8%2BPHBhdGggZD0ibTMgNyA5IDcgOS03IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4%3D)](mailto:Vanjari.t@northeastern.edu)
 [![Website](https://img.shields.io/badge/Website-0a191b?style=for-the-badge&logo=githubpages&logoColor=8ef0c9)](https://vanjaritejas.github.io/)
-[![GitHub](https://img.shields.io/badge/GitHub-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/vanjaritejas)
 
 </div>
 
-## Hey, I'm Tejas 👋
+## 👋 About me
 
-I build computer vision systems and like finding the frames where they break: fish swimming on top of each other, lane lines washed out by glare, a camera that has gone blind without telling anyone.
+I'm an AI master's student at Northeastern University. I build computer vision systems that detect, track, and count, and I focus on the cases where they fail.
 
-| 🔬 Researching | 🧑‍🏫 Teaching | 🎯 Looking for |
-| :-- | :-- | :-- |
-| Counting river herring in crowded underwater video with Northeastern and MIT Sea Grant | TA for **EECE/CS 5639**, helping students debug their own vision projects | A **Spring 2027 co-op** in applied AI, computer vision, or machine learning |
+- 🔬 **Research Assistant:** counting river herring in underwater video (Northeastern × MIT Sea Grant)
+- 🧑‍🏫 **Teaching Assistant:** EECE/CS 5639, Computer Vision
+- 🎯 **Looking for:** a Spring 2027 co-op in computer vision, machine learning, or applied AI
 
-## 🐟 Research: counting river herring
+---
 
-**Can we count river herring reliably when they swim on top of each other?**
+## 🔬 Research
 
-I started by preparing fish crops and testing a Vision Transformer classifier. Now I'm building a ViT detector for full video frames, so I can compare it with the YOLO baseline on the same footage and see how the choice of detector changes the final count.
+### River Herring Counting · Northeastern × MIT Sea Grant
 
-![The counting pipeline: underwater video, then YOLO detection, then BoT-SORT tracking, then a count of herring that cross the line](./vision-pipeline.gif)
+| | |
+| :-- | :-- |
+| **Situation** | River herring are counted to track their populations, but in crowded underwater video the fish swim on top of each other and get missed or counted twice. |
+| **Task** | Build an automatic counter and find out which detector gives the most reliable count. |
+| **Action** | Built a YOLO + BoT-SORT pipeline that tracks each fish and counts it when it crosses a line. Tested a Vision Transformer classifier on fish crops, and now building a ViT detector for full frames. |
+| **Result** | A working YOLO baseline counts fish end to end. The ViT comparison on the same footage is in progress. |
 
-## 📷 Built: Camera Health Monitor
+---
 
-[![The monitor running on real dashcam footage: night, rain on the windshield, fog and sun glare](https://raw.githubusercontent.com/vanjaritejas/camera-health-monitor/main/docs/images/real_world_demo.gif)](https://github.com/vanjaritejas/camera-health-monitor)
+## 🛠️ Projects
 
-**Knowing when a camera can't see, and saying why.** It scores every frame from 0 to 100, names the cause (fog, glare, rain, lens dirt, darkness, or blur), and turns noisy per-frame scores into a stable alert that fires early.
+### 📷 Camera Health Monitor
 
-- A **MobileNetV3 CNN exported to ONNX** runs at about 6 ms per frame, next to an interpretable gradient-boosted model built on 45 image-quality features
-- Trained with **no hand labelling**: simulated fog, glare, rain, and dirt turn clean images into labelled data
-- On held-out synthetic frames, the CNN names the right cause **98.1%** of the time, compared with 40.9% for a rule-based baseline
+<p align="center"><img src="https://raw.githubusercontent.com/vanjaritejas/camera-health-monitor/main/docs/images/real_world_demo.gif" alt="The monitor scoring real dashcam footage at night, in rain, fog and sun glare" width="640"></p>
 
-`OpenCV` `scikit-learn` `PyTorch` `ONNX` `Streamlit` · [View the code](https://github.com/vanjaritejas/camera-health-monitor)
+| | |
+| :-- | :-- |
+| **Situation** | Camera-based systems such as driver assistance can fail without warning in fog, glare, or rain. |
+| **Task** | Detect when a camera can't see, how badly, and why, early enough to warn. |
+| **Action** | Trained a MobileNetV3 CNN (exported to ONNX) and a gradient-boosted model on 45 image features. Simulated fog, glare, rain, and dirt to create labelled data with no hand labelling. Added smoothing so one bad frame doesn't raise an alarm. |
+| **Result** | Names the right cause **98.1%** of the time vs **40.9%** for a rule-based baseline (held-out synthetic data), at about **6 ms per frame**. |
 
-## 🚗 Built: Lane & Object Detection
+**Stack:** OpenCV · PyTorch · ONNX · scikit-learn · Streamlit  ·  [**View code →**](https://github.com/vanjaritejas/camera-health-monitor)
 
-[![Animated road view with detected lanes, car detections, and alerts ranked by priority](./lane-object-detection.gif)](https://github.com/vanjaritejas/lane-and-object-detection)
+### 🚗 Lane & Object Detection
 
-A road-video prototype that combines **OpenCV lane detection**, **YOLO object detection**, and **prioritized alerts**. I also added a fallback for frames where glare makes the lane estimate unreliable.
+<p align="center"><a href="https://github.com/vanjaritejas/lane-and-object-detection"><img src="./lane-object-detection.gif" alt="Road video with detected lanes, car detections, and alerts ranked by priority" width="640"></a></p>
 
-`OpenCV` `YOLO` `Python` · [View the code](https://github.com/vanjaritejas/lane-and-object-detection)
+| | |
+| :-- | :-- |
+| **Situation** | Lane detectors break under glare and sharp curves, and a driver needs a few clear alerts, not a flood of detections. |
+| **Task** | Combine lane and object detection into one system that gives prioritized alerts and admits when it can't see the lane. |
+| **Action** | Built OpenCV lane detection with brightness-adaptive thresholds, added YOLO11 object tracking, and used the detected lane to decide which objects are really in front. |
+| **Result** | Finds the lane in **99.8%** of frames on highway video. On a hard mountain road it marks 84 glare frames as unreadable instead of guessing, and the lane-based rule removed **9 false alarms**. Runs at about **24 FPS**. |
 
-## 🎬 Built: FrameSong
+**Stack:** OpenCV · YOLO11 · Python  ·  [**View code →**](https://github.com/vanjaritejas/lane-and-object-detection)
 
-<a href="https://github.com/vanjaritejas/framesong"><img src="https://raw.githubusercontent.com/vanjaritejas/framesong/main/docs/readme/demo.gif" alt="A finished FrameSong movie: five photos of friends, redrawn in a 3D animated look and set to music" width="420" align="right"></a>
+### 🎬 FrameSong
 
-**Turn a few photos into a short film with its own song.** Claude puts the photos in story order, plans each camera move, and writes the lyrics. The photos are then redrawn, animated shot by shot, and cut to the beat of a generated song with FFmpeg.
+| | |
+| :-- | :-- |
+| **Situation** | Turning photos into a short film with music takes editing skills and hours of work. |
+| **Task** | Build a web app that does it from a few photos. |
+| **Action** | Claude plans the story order, camera moves, and lyrics. AI models redraw and animate each photo and create the song, then FFmpeg cuts the clips to the beat. |
+| **Result** | A live app that turns 5 photos into a 24-second movie with its own song. |
 
-`Next.js` `Supabase` `Claude API` `fal.ai` `FFmpeg`
+**Stack:** Next.js · Supabase · Claude API · fal.ai · FFmpeg  ·  [**Try it →**](https://framesong.vercel.app)  ·  [**View code →**](https://github.com/vanjaritejas/framesong)
 
-[Try it](https://framesong.vercel.app) · [View the code](https://github.com/vanjaritejas/framesong)
+### More projects
 
-<br clear="right">
+- [**PantryPilot**](https://github.com/vanjaritejas/PantryPilot): team project; a recipe assistant with a Llama 3.2 3B model fine-tuned with LoRA on about 11.8k recipes
+- [**Visual Question Answering**](https://github.com/vanjaritejas/Visual-Question-Answering-Bot) *(in progress)*: measures how much the image helps a ViT + DistilBERT model answer questions on VQA v2
+- [**TripMate AI**](https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph) *(early development)*: an agentic travel planner that books only after you approve
 
-## 🧩 More projects
+---
 
-| Project | What it does | Stack |
-| :-- | :-- | :-- |
-| [**PantryPilot**](https://github.com/vanjaritejas/PantryPilot) | Team project: a pantry and recipe assistant with a validated data pipeline and a Llama 3.2 3B model fine-tuned with LoRA on about 11.8k recipes | FastAPI · React · Airflow · DVC |
-| [**Visual Question Answering**](https://github.com/vanjaritejas/Visual-Question-Answering-Bot) | *In progress.* Compares a ViT + DistilBERT model with a question-only baseline on VQA v2, to measure how much the image actually helps | PyTorch · Hugging Face |
-| [**TripMate AI**](https://github.com/vanjaritejas/TripMate-AI---A-Multi-Agent-Travel-Planner-with-LangGraph) | *Early development.* An agentic travel planner that checks the itinerary and books only after you approve it | Python · LangGraph |
+## 🧰 Skills
 
-## 🛠️ Tools I use
-
-**Vision and ML**<br>
-![Python](https://img.shields.io/badge/Python-0a191b?style=flat-square&logo=python&logoColor=8ef0c9)
-![PyTorch](https://img.shields.io/badge/PyTorch-0a191b?style=flat-square&logo=pytorch&logoColor=8ef0c9)
-![OpenCV](https://img.shields.io/badge/OpenCV-0a191b?style=flat-square&logo=opencv&logoColor=8ef0c9)
-![YOLO](https://img.shields.io/badge/YOLO-0a191b?style=flat-square)
-![Hugging Face](https://img.shields.io/badge/Hugging%20Face-0a191b?style=flat-square&logo=huggingface&logoColor=8ef0c9)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-0a191b?style=flat-square&logo=scikitlearn&logoColor=8ef0c9)
-![ONNX](https://img.shields.io/badge/ONNX-0a191b?style=flat-square&logo=onnx&logoColor=8ef0c9)
-
-**Apps and tooling**<br>
-![Streamlit](https://img.shields.io/badge/Streamlit-0a191b?style=flat-square&logo=streamlit&logoColor=8ef0c9)
-![FastAPI](https://img.shields.io/badge/FastAPI-0a191b?style=flat-square&logo=fastapi&logoColor=8ef0c9)
-![Next.js](https://img.shields.io/badge/Next.js-0a191b?style=flat-square&logo=nextdotjs&logoColor=8ef0c9)
-![LangGraph](https://img.shields.io/badge/LangGraph-0a191b?style=flat-square&logo=langchain&logoColor=8ef0c9)
-![Git](https://img.shields.io/badge/Git-0a191b?style=flat-square&logo=git&logoColor=8ef0c9)
+| | |
+| :-- | :-- |
+| **Computer vision** | OpenCV · YOLO · object tracking (BoT-SORT) · Vision Transformers |
+| **Machine learning** | PyTorch · Hugging Face · scikit-learn · ONNX |
+| **Apps and tools** | Python · Streamlit · FastAPI · Next.js · LangGraph · Git |
 
 ---
 
